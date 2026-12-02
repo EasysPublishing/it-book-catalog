@@ -109,7 +109,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
              font-size: 12px; font-weight: 500; line-height: 21px; pointer-events: none; }
 .card img { width: 100%; max-width: var(--cover-max); aspect-ratio: 116 / 164; height: auto; object-fit: cover; border-radius: 0;
             border: 1px solid var(--color-cover-border); box-shadow: none; margin-bottom: 12px; flex-shrink: 0; }
-.card-title { width: 100%; max-width: var(--cover-max); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--color-text);
+.card-title { width: 100%; max-width: var(--cover-max); font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: .02em; color: var(--color-text);
               word-break: keep-all; min-height: 65px; }
 
 .no-result { text-align: left; color: var(--color-text-muted); padding: 24px 0 60px; font-size: 16px; display: none; }
