@@ -368,5 +368,7 @@
   toggleTop();
 
   // ===== 초기 렌더 =====
-  setSeries('doit');
+  // 뉴스 페이지 등에서 ?series=doenda 처럼 들어오면 해당 탭으로 시작
+  const _qs = new URLSearchParams(location.search).get('series');
+  setSeries(['doit', 'doenda', 'standalone', 'event'].includes(_qs) ? _qs : 'doit');
 })();
