@@ -199,18 +199,6 @@
     },
     "previewUrl": "https://drive.google.com/file/d/1pC4nhrhMgQUw4DTr4BGVVssjP524dEQs/view"
   },
-  "된다!피그마디자인10분레시피": {
-    "title": "된다! 피그마 디자인 10분 레시피",
-    "date": "2026-02-19",
-    "description": "업계 1티어 '피그마 피디아' 팀의 첫 번째 책입니다. SNS 콘텐츠는 물론, UX/UI, 웹 디자인, AI 활용 등 최신 업데이트 내용까지 모두 담았습니다.",
-    "cover": "https://image.aladin.co.kr/product/38537/90/cover200/k452135334_1.jpg",
-    "links": {
-      "aladin": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=385379086",
-      "yes24": "https://www.yes24.com/Product/Goods/176919464",
-      "kyobo": "https://product.kyobobook.co.kr/detail/S000219153583"
-    },
-    "previewUrl": "https://drive.google.com/file/d/1jeq4onjDtJ_VuxKh7he9JeGB3XpHjWLi/view"
-  },
   "된다!미리캔버스&캔바디자인수업": {
     "title": "된다! 미리캔버스 & 캔바 디자인 수업",
     "date": "2025-09-15",
@@ -1420,5 +1408,17 @@
       "kyobo": "https://product.kyobobook.co.kr/detail/S000221654857"
     },
     "previewUrl": "https://drive.google.com/file/d/1_qFa5LIiS78H8cENLiunPTvigJl3V3kE/view"
+  },
+  "된다!피그마+AI디자인10분레시피": {
+    "title": "된다! 피그마+AI 디자인 10분 레시피",
+    "date": "2026-11-30",
+    "description": "누적 조회수 660만 뷰! 분야 1위 최신 개정판입니다. AI 에이전트로 더 새로워진 피그마 레시피를 만나 보세요. AI 워크플로, 디자인 시스템, 모션 애니메이션까지 최신 업데이트를 총망라했습니다.",
+    "cover": "https://image.yes24.com/goods/200686813/L",
+    "links": {
+      "aladin": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=406622929",
+      "yes24": "https://www.yes24.com/product/goods/200686813",
+      "kyobo": "https://product.kyobobook.co.kr/detail/S000221906505"
+    },
+    "previewUrl": "https://drive.google.com/drive/u/0/folders/1MZXmCw7qxEX0tgc82l1D6dAxmkbEd241"
   }
 }
