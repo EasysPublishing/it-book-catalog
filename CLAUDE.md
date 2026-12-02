@@ -40,7 +40,7 @@ python -m http.server 8000   # → http://localhost:8000
 
 두 파일을 모두 수정해야 합니다.
 
-1. `data/books.json`에 `bookId` 항목 추가 (title, cover, 서점 링크).
+1. `data/books.json`에 `bookId` 항목 추가 (title, cover, 서점 링크). **`addedAt`(사이트에 등록하는 날짜, `YYYY-MM-DD`)을 반드시 넣을 것** — 헤더의 "○년 ○월 기준" 문구가 모든 도서 중 가장 늦은 `addedAt`(없으면 `date`)의 연·월로 자동 갱신됨.
 2. `data/catalog.json`에서 진열할 시리즈/카테고리의 `books` 배열에 동일한 `bookId`를 추가.
 
 두 곳의 `bookId` 문자열이 **정확히 일치**해야 합니다(공백·특수문자 포함).

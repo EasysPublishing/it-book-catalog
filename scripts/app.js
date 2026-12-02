@@ -27,6 +27,11 @@
   const todayStr = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}-${String(_now.getDate()).padStart(2, '0')}`;
   const isEnded = e => !!(e.endDate && todayStr >= e.endDate);
 
+  // 헤더 '○년 ○월 기준' 표기: 가장 최근에 등록된 도서의 addedAt(없으면 출간일 date) 연·월
+  const _latest = Object.values(books).map(b => b.addedAt || b.date || '').sort().pop();
+  const _m = /^(\d{4})-(\d{2})/.exec(_latest || '');
+  if (_m) document.getElementById('as-of').textContent = `${_m[1]}년 ${Number(_m[2])}월`;
+
   // 출간 3개월 이내(오늘 기준) 도서에 '최신간' 배지 표시
   const _cut = new Date(_now.getFullYear(), _now.getMonth() - 3, _now.getDate());
   const newSinceStr = `${_cut.getFullYear()}-${String(_cut.getMonth() + 1).padStart(2, '0')}-${String(_cut.getDate()).padStart(2, '0')}`;
