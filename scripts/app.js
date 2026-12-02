@@ -37,6 +37,21 @@
   const newSinceStr = `${_cut.getFullYear()}-${String(_cut.getMonth() + 1).padStart(2, '0')}-${String(_cut.getDate()).padStart(2, '0')}`;
   const isNewBook = b => !!(b.date && b.date >= newSinceStr);
 
+  // 텍스트 안의 'Do it!'만 .doit(Impact 글꼴)으로 감싸서 표시
+  const setText = (el, text) => {
+    el.textContent = '';
+    String(text).split(/(Do it!)/).forEach(part => {
+      if (part === 'Do it!') {
+        const span = document.createElement('span');
+        span.className = 'doit';
+        span.textContent = part;
+        el.append(span);
+      } else if (part) {
+        el.append(part);
+      }
+    });
+  };
+
   // ===== 카드 생성 =====
   function createCard(bookId) {
     const book = books[bookId];
@@ -53,7 +68,7 @@
 
     const title = document.createElement('div');
     title.className = 'card-title';
-    title.textContent = book.title;
+    setText(title, book.title);
 
     card.append(img, title);
     if (isNewBook(book)) {
@@ -75,7 +90,7 @@
     const header = document.createElement('div');
     header.className = 'section-header';
     const h2 = document.createElement('h2');
-    h2.textContent = `${cat.icon} ${cat.name}`;
+    h2.textContent = cat.name;
     const count = document.createElement('span');
     count.className = 'section-count';
     count.textContent = `${cat.books.length}권`;
@@ -158,7 +173,7 @@
     body.className = 'event-card-body';
     const title = document.createElement('div');
     title.className = 'event-card-title';
-    title.textContent = evt.title;
+    setText(title, evt.title);
     const period = document.createElement('div');
     period.className = 'event-card-period';
     period.textContent = ended ? (evt.endedLabel || '종료된 이벤트') : (evt.period || '').replace(/^📅\s*/, '');
@@ -265,9 +280,9 @@
 
   // ===== 모달 =====
   function openModal(book) {
-    document.getElementById('modal-title').textContent = book.title;
+    setText(document.getElementById('modal-title'), book.title);
     const $desc = document.getElementById('modal-desc');
-    if (book.description) { $desc.textContent = book.description; $desc.style.display = ''; }
+    if (book.description) { setText($desc, book.description); $desc.style.display = ''; }
     else { $desc.textContent = ''; $desc.style.display = 'none'; }
     const $preview = document.getElementById('btn-preview');
     if (book.previewUrl) { $preview.href = book.previewUrl; $preview.style.display = ''; }
@@ -287,59 +302,6 @@
   document.getElementById('modal-close').addEventListener('click', closeModal);
 
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-  // ===== 이벤트 배너 (진행 중 이벤트 롤링 캐러셀) =====
-  const $banner = document.getElementById('event-banner');
-  const bannerEvents = events.filter(e => !isEnded(e) && e.link);
-  if (bannerEvents.length) {
-    const $track = document.getElementById('eb-track');
-    const $dots = document.getElementById('eb-dots');
-
-    function goSlide(n, manual) {
-      idx = (n + bannerEvents.length) % bannerEvents.length;
-      $track.style.transform = `translateX(-${idx * 100}%)`;
-      [...$dots.children].forEach((d, i) => d.classList.toggle('active', i === idx));
-      if (manual) restart();
-    }
-
-    bannerEvents.forEach((e, i) => {
-      const slide = document.createElement('a');
-      slide.className = 'eb-slide';
-      slide.href = e.link;
-      slide.target = '_blank';
-      slide.rel = 'noopener';
-      const text = document.createElement('span');
-      text.className = 'eb-text';
-      const strong = document.createElement('strong');
-      strong.textContent = e.title;
-      const sub = document.createElement('span');
-      sub.textContent = e.bannerSub || e.period || '';
-      text.append(strong, sub);
-      const cta = document.createElement('span');
-      cta.className = 'eb-cta';
-      cta.textContent = '자세히 보기 →';
-      slide.append(text, cta);
-      $track.appendChild(slide);
-      if (bannerEvents.length > 1) {
-        const dot = document.createElement('button');
-        dot.className = 'eb-dot' + (i === 0 ? ' active' : '');
-        dot.setAttribute('aria-label', `이벤트 ${i + 1}`);
-        dot.addEventListener('click', () => goSlide(i, true));
-        $dots.appendChild(dot);
-      }
-    });
-    $banner.hidden = false;
-
-    let idx = 0, timer = null;
-    function start() {
-      clearInterval(timer);
-      if (bannerEvents.length > 1) timer = setInterval(() => goSlide(idx + 1), 3000);
-    }
-    function restart() { start(); }
-    start();
-    $banner.addEventListener('mouseenter', () => clearInterval(timer));
-    $banner.addEventListener('mouseleave', start);
-  }
 
   // ===== 교강사 카톡방 팝업 (오늘 하루 보지 않기 = 그날 숨김) =====
   const POPUP_KEY = 'easyspub_popup_hide';
@@ -397,6 +359,13 @@
   }
   enableDragScroll($filters);
   enableDragScroll($tabs);
+
+  // ===== Top 버튼: 300px 이상 스크롤하면 표시, 클릭 시 맨 위로 =====
+  const $top = document.getElementById('back-to-top');
+  const toggleTop = () => $top.classList.toggle('visible', window.scrollY > 300);
+  window.addEventListener('scroll', toggleTop, { passive: true });
+  $top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  toggleTop();
 
   // ===== 초기 렌더 =====
   setSeries('doit');

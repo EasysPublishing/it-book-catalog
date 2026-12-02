@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://it-book-catalog.easyspub.co.kr/news/doenda-gemini-guide-revised.html">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Oswald:wght@500&display=swap">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VP2G1LD1ML"></script>
 <script>
@@ -22,38 +23,42 @@
   gtag('config', 'G-VP2G1LD1ML');
 </script>
 <style>
-  :root{ --brand:#e8380d; --text:#222; --muted:#666; --line:#e8e8ec; --bg:#fff; --soft:#f7f8fa; }
+  :root{ --brand:#e8502b; --text:#1e2a24; --muted:#616a63; --line:rgba(30,42,36,.14); --bg:#e6e5e2; --soft:#f6f5f3;
+          --heading:"Instrument Serif","Pretendard Variable",Pretendard,serif; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-       color:var(--text);background:var(--bg);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+       color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+  .doit{font-family:"Oswald",Impact,"Arial Narrow",sans-serif;font-weight:500;letter-spacing:-.03em}
+  body{line-height:1.75;font-size:16px}
   .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
   .crumb{font-size:13px;color:var(--muted);margin-bottom:20px}
   .crumb a{color:var(--muted);text-decoration:none}
+  .crumb a:hover{color:var(--text);text-decoration:underline}
   h1{font-size:28px;font-weight:800;line-height:1.35;letter-spacing:-.01em;margin-bottom:14px}
-  .lead{font-size:17px;color:#333;margin:0 0 26px}
-  .cover{display:block;margin:0 auto 30px;max-width:230px;width:60%;height:auto;border-radius:8px;
-         box-shadow:0 8px 30px rgba(0,0,0,.16)}
-  h2{font-size:21px;font-weight:800;margin:40px 0 14px;padding-top:22px;border-top:2px solid var(--line)}
-  h3{font-size:17px;font-weight:700;margin:24px 0 8px;color:#111}
+  .lead{font-size:17px;color:var(--text);margin:0 0 26px}
+  .cover{display:block;margin:0 auto 30px;max-width:230px;width:60%;height:auto;border-radius:0;
+         border:1px solid rgba(30,42,36,.2);box-shadow:none}
+  h2{font-size:21px;font-weight:800;margin:40px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+  h3{font-size:17px;font-weight:700;margin:24px 0 8px;color:var(--text)}
   p{margin:0 0 14px}
   ul,ol{margin:0 0 16px;padding-left:22px}
   li{margin-bottom:7px}
   table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}
   th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
   thead th{background:var(--soft);font-weight:700;white-space:nowrap}
-  tbody th,table th:first-child{background:var(--soft);width:120px;white-space:nowrap;font-weight:700;color:#333}
-  blockquote{margin:14px 0;padding:14px 18px;background:var(--soft);border-left:4px solid var(--brand);
-             border-radius:0 8px 8px 0;color:#333}
+  tbody th,table th:first-child{background:var(--soft);width:120px;white-space:nowrap;font-weight:700;color:var(--text)}
+  .note{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+  blockquote{margin:14px 0;padding:14px 18px;background:var(--soft);border-left:3px solid var(--brand);
+             border-radius:0;color:var(--text)}
   blockquote cite{display:block;margin-top:8px;font-size:14px;color:var(--muted);font-style:normal}
   .buy{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}
-  .buy a{flex:1 1 150px;text-align:center;padding:13px;border:1.5px solid var(--line);border-radius:10px;
-         text-decoration:none;color:var(--text);font-weight:700;font-size:15px;transition:all .15s}
-  .buy a:hover{border-color:var(--brand);color:var(--brand)}
+  .buy a{flex:1 1 150px;text-align:center;padding:12px;border:1px solid var(--text);border-radius:0;
+         text-decoration:none;color:var(--text);font-weight:600;font-size:15px;transition:background .15s,color .15s}
+  .buy a:hover{background:var(--brand);border-color:var(--brand);color:#fff}
   .faq h3{margin-top:20px}
-  .faq p{color:#333}
+  .faq p{color:var(--text)}
   .foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
   a{color:var(--brand)}
-  .note{font-size:13px;color:var(--muted);margin:-4px 0 12px}
 </style>
 <script type="application/ld+json">
 {
@@ -138,7 +143,7 @@
     <li>저자 유튜브: <a href="https://youtube.com/@ksr_class" target="_blank" rel="noopener">youtube.com/@ksr_class</a></li>
     <li>카카오톡 오픈채팅방: <a href="https://open.kakao.com/o/gmly87xh" target="_blank" rel="noopener">open.kakao.com/o/gmly87xh</a></li>
     <li>프롬프트 전문: <a href="https://bit.ly/easys_gemini" target="_blank" rel="noopener">bit.ly/easys_gemini</a></li>
-    <li>Do it! 스터디룸: <a href="https://cafe.naver.com/doitstudyroom" target="_blank" rel="noopener">cafe.naver.com/doitstudyroom</a> → [Do it! 공부단]</li>
+    <li><span class="doit">Do it!</span> 스터디룸: <a href="https://cafe.naver.com/doitstudyroom" target="_blank" rel="noopener">cafe.naver.com/doitstudyroom</a> → [<span class="doit">Do it!</span> 공부단]</li>
   </ul>
 
   <h2>이런 분께 추천합니다</h2>
@@ -164,7 +169,7 @@
   </table>
 
   <h2>저자 소개 — 권서림</h2>
-  <p>권서림은 AI 활용 강사이자 컨설턴트로, 기관·기업·대학을 대상으로 제미나이와 데이터 분석을 출강합니다. 공무원 AI·데이터 교육과정 연구위원으로 참여했고, 빅데이터분석기사와 AI-POT 1급, NCS 확인강사(인공지능) 자격을 보유하고 있습니다. 수원시청에서 데이터 분석가로 근무했으며, 성균관대학교 데이터사이언스융합 석사 학위를 받고 숭실대학교 IT정책경영학과 박사 과정을 수료했습니다. 저서로 《디지털 트렌드 2021》, 《Do it! 코드 없이 배우는 데이터 분석 with 오렌지3》, 《된다! 하루 만에 끝내는 제미나이 활용법》이 있습니다.</p>
+  <p>권서림은 AI 활용 강사이자 컨설턴트로, 기관·기업·대학을 대상으로 제미나이와 데이터 분석을 출강합니다. 공무원 AI·데이터 교육과정 연구위원으로 참여했고, 빅데이터분석기사와 AI-POT 1급, NCS 확인강사(인공지능) 자격을 보유하고 있습니다. 수원시청에서 데이터 분석가로 근무했으며, 성균관대학교 데이터사이언스융합 석사 학위를 받고 숭실대학교 IT정책경영학과 박사 과정을 수료했습니다. 저서로 《디지털 트렌드 2021》, 《<span class="doit">Do it!</span> 코드 없이 배우는 데이터 분석 with 오렌지3》, 《된다! 하루 만에 끝내는 제미나이 활용법》이 있습니다.</p>
   <ul>
     <li>유튜브: <a href="https://youtube.com/@ksr_class" target="_blank" rel="noopener">youtube.com/@ksr_class</a></li>
     <li>네이버 블로그: <a href="https://blog.naver.com/open_lab" target="_blank" rel="noopener">blog.naver.com/open_lab</a></li>
