@@ -112,7 +112,7 @@ header p { font-size: 10.3px; color: var(--color-text-muted); margin-top: 10px; 
 .card-title { width: 100%; max-width: var(--cover-max); font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--color-text);
               word-break: keep-all; min-height: 65px; }
 
-.no-result { text-align: center; color: var(--color-text-muted); padding: 60px 0; font-size: 16px; display: none; }
+.no-result { text-align: left; color: var(--color-text-muted); padding: 24px 0 60px; font-size: 16px; display: none; }
 
 /* 모달 */
 #modal-overlay { display: none; position: fixed; inset: 0; background: var(--color-overlay);

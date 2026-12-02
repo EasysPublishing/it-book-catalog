@@ -261,21 +261,29 @@
       if (!q) {
         section.style.display = '';
         section.querySelectorAll('.card').forEach(c => c.style.display = '');
+        updateCount(section, section.querySelectorAll('.card').length);
         anyVisible = true;
         return;
       }
 
-      let sectionHasMatch = false;
+      let matched = 0;
       section.querySelectorAll('.card').forEach(card => {
         const match = card.dataset.title.includes(q);
         card.style.display = match ? '' : 'none';
-        if (match) sectionHasMatch = true;
+        if (match) matched++;
       });
-      section.style.display = sectionHasMatch ? '' : 'none';
-      if (sectionHasMatch) anyVisible = true;
+      section.style.display = matched ? '' : 'none';
+      updateCount(section, matched);
+      if (matched) anyVisible = true;
     });
 
-    $noResult.style.display = anyVisible ? 'none' : '';
+    $noResult.style.display = anyVisible ? 'none' : 'block';
+  }
+
+  // 섹션 제목 옆 '○권' 표시를 현재 보이는 도서 수로 갱신 (카드가 없는 이벤트 섹션은 제외)
+  function updateCount(section, n) {
+    const $count = section.querySelector('.section-count');
+    if ($count && section.querySelector('.card')) $count.textContent = `${n}권`;
   }
 
   // ===== 모달 =====
